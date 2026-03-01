@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cyber Simulation Console</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:'Share Tech Mono', monospace;
+background:black;
+color:#00ff00;
+overflow:hidden;
+}
+
+/* Matrix Canvas */
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-2;
+}
+
+/* Background overlay */
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.75);
+z-index:-1;
+}
+
+.main{
+padding:20px;
+max-width:700px;
+margin:auto;
+}
+
+h1{
+text-align:center;
+font-size:26px;
+margin-bottom:20px;
+text-shadow:0 0 15px #00ff00;
+}
+
+input{
+width:100%;
+padding:12px;
+background:black;
+border:1px solid #00ff00;
+color:#00ff00;
+font-size:16px;
+outline:none;
+}
+
+button{
+margin-top:10px;
+width:100%;
+padding:12px;
+background:#00ff00;
+border:none;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#00cc00;
+}
+
+#terminal{
+margin-top:20px;
+background:black;
+border:1px solid #00ff00;
+padding:15px;
+height:320px;
+overflow:auto;
+font-size:14px;
+}
+
+.progress-box{
+margin-top:15px;
+width:100%;
+background:#111;
+height:10px;
+}
+
+.progress{
+height:10px;
+width:0%;
+background:#00ff00;
+transition:width 0.5s;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+<div class="overlay"></div>
+
+<div class="main">
+<h1>
+CYBER SIMULATION CONSOLE<br>
+By Hacker King Muhammad Jameer 👑
+</h1>
+
+<input type="text" id="user" placeholder="Enter Username">
+<button onclick="start()">START PROCESS</button>
+
+<div id="terminal"></div>
+
+<div class="progress-box">
+<div class="progress" id="bar"></div>
+</div>
+</div>
+
+<script>
+// MATRIX EFFECT
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letters = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const fontSize = 16;
+const columns = canvas.width / fontSize;
+const drops = [];
+
+for(let i=0;i<columns;i++){drops[i]=1;}
+
+function drawMatrix(){
+ctx.fillStyle="rgba(0,0,0,0.05)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="#00ff00";
+ctx.font=fontSize+"px monospace";
+
+for(let i=0;i<drops.length;i++){
+const text = letters[Math.floor(Math.random()*letters.length)];
+ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+if(drops[i]*fontSize>canvas.height && Math.random()>0.975){
+drops[i]=0;
+}
+drops[i]++;
+}
+}
+setInterval(drawMatrix,33);
+
+// TERMINAL PROCESS
+function start(){
+const u=document.getElementById("user").value;
+if(u==="") return;
+
+const terminal=document.getElementById("terminal");
+const bar=document.getElementById("bar");
+
+terminal.innerHTML="";
+bar.style.width="0%";
+
+const lines=[
+"Initializing cyber modules...",
+"Connecting to secure nodes...",
+"Authenticating identity...",
+"Loading encrypted layers...",
+"Target username loaded: @"+u,
+"Processing data packets...",
+"Verifying integrity...",
+"Compiling system output...",
+"Finalizing operation...",
+"All processes completed successfully for @"+u+" ✔"
+];
+
+let i=0;
+let progress=0;
+
+const typing=setInterval(()=>{
+if(i<lines.length){
+terminal.innerHTML+=lines[i]+"<br>";
+terminal.scrollTop=terminal.scrollHeight;
+i++;
+progress+=10;
+bar.style.width=progress+"%";
+}else{
+bar.style.width="100%";
+clearInterval(typing);
+}
+},900);
+}
+</script>
+
+</body>
+  </html>
